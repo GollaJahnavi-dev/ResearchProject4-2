@@ -1,0 +1,69 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sm: <http://smartmanufacturing.local/ontology#> .
+
+sm:ConveyorA a sm:Conveyor .
+
+sm:ConveyorB a sm:Conveyor ;
+    sm:controlledBy sm:RobotA .
+
+sm:Product a owl:Class .
+
+sm:activatedBy a owl:ObjectProperty ;
+    rdfs:domain sm:ReconfigurationRule ;
+    rdfs:range sm:Disturbance .
+
+sm:availability a owl:DatatypeProperty .
+
+sm:controlledBy a owl:ObjectProperty ;
+    rdfs:domain sm:Conveyor ;
+    rdfs:range sm:Robot .
+
+sm:cost a owl:DatatypeProperty .
+
+sm:efficiency a owl:DatatypeProperty .
+
+sm:energy a owl:DatatypeProperty .
+
+sm:hasConstraint a owl:ObjectProperty ;
+    rdfs:domain sm:Machine ;
+    rdfs:range sm:Constraint .
+
+sm:leadTime a owl:DatatypeProperty .
+
+sm:monitors a owl:ObjectProperty ;
+    rdfs:domain sm:Sensor ;
+    rdfs:range sm:Machine .
+
+sm:quality a owl:DatatypeProperty .
+
+sm:supportsAlternative a owl:ObjectProperty ;
+    rdfs:domain sm:Process ;
+    rdfs:range sm:Alternative .
+
+sm:usesResource a owl:ObjectProperty ;
+    rdfs:domain sm:Alternative ;
+    rdfs:range sm:Resource .
+
+sm:Constraint a owl:Class .
+
+sm:Disturbance a owl:Class .
+
+sm:Process a owl:Class .
+
+sm:ReconfigurationRule a owl:Class .
+
+sm:Resource a owl:Class .
+
+sm:RobotA a sm:Robot .
+
+sm:Sensor a owl:Class .
+
+sm:Alternative a owl:Class .
+
+sm:Machine a owl:Class .
+
+sm:Robot a owl:Class .
+
+sm:Conveyor a owl:Class .
+

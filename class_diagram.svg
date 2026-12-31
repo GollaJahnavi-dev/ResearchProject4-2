@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" role="img" aria-labelledby="title description">
+  <title id="title">Class Diagram - Explainable Smart Manufacturing</title>
+  <desc id="description">UML class diagram for machine records, predictive model, health assessment, ontology, disturbance analysis, TOPSIS ranking, dashboard, simulation controller, and evaluation metrics.</desc>
+  <defs>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#172554"/><stop offset="1" stop-color="#3730a3"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity=".11"/>
+    </filter>
+    <style>
+      .title{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#fff}
+      .sub{font:16px 'Segoe UI',Arial,sans-serif;fill:#dbeafe}
+      .classTitle{font:700 17px 'Segoe UI',Arial,sans-serif;fill:#172554}
+      .body{font:14px 'Consolas','Courier New',monospace;fill:#334155}
+      .line{stroke:#64748b;stroke-width:2.2;fill:none}
+      .assoc{font:13px 'Segoe UI',Arial,sans-serif;fill:#475569}
+      .note{font:14px 'Segoe UI',Arial,sans-serif;fill:#7c2d12}
+      .box{fill:#fff;stroke:#818cf8;stroke-width:2;filter:url(#shadow)}
+      .head{fill:#e0e7ff}
+      .sep{stroke:#cbd5e1;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1600" height="1060" fill="#f1f5f9"/>
+  <rect width="1600" height="120" fill="url(#header)"/>
+  <text x="55" y="55" class="title">UML CLASS DIAGRAM</text>
+  <text x="55" y="88" class="sub">Core data and decision components of the smart manufacturing prototype</text>
+
+  <!-- UML class template: title band, attributes, operations -->
+  <!-- MachineRecord -->
+  <g>
+    <rect x="55" y="175" width="330" height="240" rx="12" class="box"/>
+    <path d="M55 187 Q55 175 67 175 H373 Q385 175 385 187 V220 H55 Z" class="head"/>
+    <text x="220" y="205" text-anchor="middle" class="classTitle">MachineRecord</text>
+    <path d="M55 310 H385 M55 365 H385" class="sep"/>
+    <text x="75" y="247" class="body">+ machine_uid: str</text>
+    <text x="75" y="274" class="body">+ machine_name: str</text>
+    <text x="75" y="301" class="body">+ department: str</text>
+    <text x="75" y="340" class="body">+ sensor_values: dict</text>
+    <text x="75" y="395" class="body">+ get_model_features()</text>
+  </g>
+
+  <!-- PredictiveModel -->
+  <g>
+    <rect x="455" y="175" width="330" height="240" rx="12" class="box"/>
+    <path d="M455 187 Q455 175 467 175 H773 Q785 175 785 187 V220 H455 Z" class="head"/>
+    <text x="620" y="205" text-anchor="middle" class="classTitle">PredictiveMaintenanceModel</text>
+    <path d="M455 310 H785 M455 365 H785" class="sep"/>
+    <text x="475" y="247" class="body">+ estimator: XGBClassifier</text>
+    <text x="475" y="274" class="body">+ feature_names: list</text>
+    <text x="475" y="301" class="body">+ threshold: float</text>
+    <text x="475" y="340" class="body">+ predict(machine): Prediction</text>
+    <text x="475" y="395" class="body">+ evaluate(test_data): Metrics</text>
+  </g>
+
+  <!-- Prediction -->
+  <g>
+    <rect x="855" y="175" width="300" height="240" rx="12" class="box"/>
+    <path d="M855 187 Q855 175 867 175 H1143 Q1155 175 1155 187 V220 H855 Z" class="head"/>
+    <text x="1005" y="205" text-anchor="middle" class="classTitle">Prediction</text>
+    <path d="M855 310 H1155 M855 365 H1155" class="sep"/>
+    <text x="875" y="247" class="body">+ failure_probability: float</text>
+    <text x="875" y="274" class="body">+ predicted_failure: bool</text>
+    <text x="875" y="301" class="body">+ confidence: float</text>
+    <text x="875" y="340" class="body">+ risk_level: str</text>
+    <text x="875" y="395" class="body">+ get_summary(): str</text>
+  </g>
+
+  <!-- Explainability -->
+  <g>
+    <rect x="1225" y="175" width="320" height="240" rx="12" class="box"/>
+    <path d="M1225 187 Q1225 175 1237 175 H1533 Q1545 175 1545 187 V220 H1225 Z" class="head"/>
+    <text x="1385" y="205" text-anchor="middle" class="classTitle">Explanation</text>
+    <path d="M1225 310 H1545 M1225 365 H1545" class="sep"/>
+    <text x="1245" y="247" class="body">+ feature_importance: dict</text>
+    <text x="1245" y="274" class="body">+ method: str</text>
+    <text x="1245" y="301" class="body">+ top_features: list</text>
+    <text x="1245" y="340" class="body">+ explain(prediction)</text>
+    <text x="1245" y="395" class="body">+ format_for_operator()</text>
+  </g>
+
+  <!-- Semantic ontology -->
+  <g>
+    <rect x="55" y="505" width="330" height="245" rx="12" class="box"/>
+    <path d="M55 517 Q55 505 67 505 H373 Q385 505 385 517 V550 H55 Z" fill="#ede9fe"/>
+    <text x="220" y="535" text-anchor="middle" class="classTitle">ManufacturingOntology</text>
+    <path d="M55 640 H385 M55 695 H385" class="sep"/>
+    <text x="75" y="578" class="body">+ graph: RDFGraph</text>
+    <text x="75" y="605" class="body">+ classes: list</text>
+    <text x="75" y="632" class="body">+ relations: list</text>
+    <text x="75" y="670" class="body">+ map_machine(record)</text>
+    <text x="75" y="730" class="body">+ identify_constraints()</text>
+  </g>
+
+  <!-- Disturbance -->
+  <g>
+    <rect x="455" y="505" width="330" height="245" rx="12" class="box"/>
+    <path d="M455 517 Q455 505 467 505 H773 Q785 505 785 517 V550 H455 Z" fill="#ede9fe"/>
+    <text x="620" y="535" text-anchor="middle" class="classTitle">Disturbance</text>
+    <path d="M455 640 H785 M455 695 H785" class="sep"/>
+    <text x="475" y="578" class="body">+ disturbance_type: str</text>
+    <text x="475" y="605" class="body">+ demand_level: str</text>
+    <text x="475" y="632" class="body">+ affected_machine: str</text>
+    <text x="475" y="670" class="body">+ validate_context()</text>
+    <text x="475" y="730" class="body">+ get_semantic_type()</text>
+  </g>
+
+  <!-- Reconfiguration -->
+  <g>
+    <rect x="855" y="505" width="300" height="245" rx="12" class="box"/>
+    <path d="M855 517 Q855 505 867 505 H1143 Q1155 505 1155 517 V550 H855 Z" fill="#ede9fe"/>
+    <text x="1005" y="535" text-anchor="middle" class="classTitle">ReconfigurationEngine</text>
+    <path d="M855 640 H1155 M855 695 H1155" class="sep"/>
+    <text x="875" y="578" class="body">+ ontology: Ontology</text>
+    <text x="875" y="605" class="body">+ alternatives: list</text>
+    <text x="875" y="632" class="body">+ criteria_weights: list</text>
+    <text x="875" y="670" class="body">+ find_feasible()</text>
+    <text x="875" y="730" class="body">+ rank_topsis()</text>
+  </g>
+
+  <!-- Alternative -->
+  <g>
+    <rect x="1225" y="505" width="320" height="245" rx="12" class="box"/>
+    <path d="M1225 517 Q1225 505 1237 505 H1533 Q1545 505 1545 517 V550 H1225 Z" fill="#ede9fe"/>
+    <text x="1385" y="535" text-anchor="middle" class="classTitle">Alternative</text>
+    <path d="M1225 640 H1545 M1225 695 H1545" class="sep"/>
+    <text x="1245" y="578" class="body">+ name: str</text>
+    <text x="1245" y="605" class="body">+ criteria_scores: dict</text>
+    <text x="1245" y="632" class="body">+ topsis_score: float</text>
+    <text x="1245" y="670" class="body">+ is_feasible(): bool</text>
+    <text x="1245" y="730" class="body">+ get_action_command()</text>
+  </g>
+
+  <!-- Dashboard -->
+  <g>
+    <rect x="230" y="830" width="350" height="170" rx="12" class="box"/>
+    <path d="M230 842 Q230 830 242 830 H568 Q580 830 580 842 V875 H230 Z" fill="#dcfce7"/>
+    <text x="405" y="860" text-anchor="middle" class="classTitle">Dashboard</text>
+    <path d="M230 940 H580" class="sep"/>
+    <text x="250" y="903" class="body">+ selected_machine: MachineRecord</text>
+    <text x="250" y="930" class="body">+ show_overview() • analyze()</text>
+    <text x="250" y="974" class="body">+ run_reconfiguration()</text>
+  </g>
+
+  <!-- Simulation and metrics -->
+  <g>
+    <rect x="670" y="830" width="350" height="170" rx="12" class="box"/>
+    <path d="M670 842 Q670 830 682 830 H1008 Q1020 830 1020 842 V875 H670 Z" fill="#dcfce7"/>
+    <text x="845" y="860" text-anchor="middle" class="classTitle">SimulationController</text>
+    <path d="M670 940 H1020" class="sep"/>
+    <text x="690" y="903" class="body">+ operator_approved: bool</text>
+    <text x="690" y="930" class="body">+ simulate(action): Result</text>
+    <text x="690" y="974" class="body">+ physical_control_enabled = false</text>
+  </g>
+  <g>
+    <rect x="1110" y="830" width="350" height="170" rx="12" class="box"/>
+    <path d="M1110 842 Q1110 830 1122 830 H1448 Q1460 830 1460 842 V875 H1110 Z" fill="#dcfce7"/>
+    <text x="1285" y="860" text-anchor="middle" class="classTitle">EvaluationMetrics</text>
+    <path d="M1110 940 H1460" class="sep"/>
+    <text x="1130" y="903" class="body">+ latency_ms: float</text>
+    <text x="1130" y="930" class="body">+ downtime • rerouting • OEE</text>
+    <text x="1130" y="974" class="body">+ operator_workload: int</text>
+  </g>
+
+  <!-- Associations and multiplicities -->
+  <g class="line" marker-end="url(#arrow)">
+    <path d="M385 295 H445"/>
+    <path d="M785 295 H845"/>
+    <path d="M1155 295 H1215"/>
+    <path d="M385 627 H445"/>
+    <path d="M785 627 H845"/>
+    <path d="M1155 627 H1215"/>
+    <path d="M220 760 V800 H405 V820"/>
+    <path d="M1005 760 V800 H845 V820"/>
+    <path d="M1020 915 H1100"/>
+  </g>
+  <g class="assoc">
+    <text x="394" y="283">uses</text>
+    <text x="795" y="283">produces</text>
+    <text x="1160" y="283">explains</text>
+    <text x="394" y="615">provides context</text>
+    <text x="794" y="615">generates</text>
+    <text x="1160" y="615">ranks</text>
+    <text x="252" y="790">presents</text>
+    <text x="865" y="790">simulates</text>
+    <text x="1030" y="903">measures</text>
+  </g>
+
+  <rect x="55" y="1020" width="1490" height="30" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="800" y="1041" text-anchor="middle" class="note">Conceptual UML model aligned with the notebook prototype; simulated actions do not operate physical machines.</text>
+</svg>
